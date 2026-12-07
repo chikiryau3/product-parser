@@ -1,0 +1,53 @@
+{
+  "$id": "agregatedOffer.json",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "@type": {
+      "const": "AggregateOffer"
+    },
+    "priceCurrency": {
+      "type": "string"
+    },
+    "highPrice": {
+      "anyOf": [
+        {"type": "string"},
+        {"type": "number"}
+      ]
+    },
+    "lowPrice": {
+      "anyOf": [
+        {"type": "string"},
+        {"type": "number"}
+      ]
+    },
+    "availability": {
+      "type": "string",
+      "pattern": "^(https?:\/\/schema.org\/)?(InStock|OutOfStock)\/?$"
+    },
+    "offers": {
+      "type": "array",
+      "items": { "$ref": "offer.json" }
+    },
+    "PriceSpecification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "price",
+        "priceCurrency"
+      ],
+      "properties": {
+        "price": {
+          "anyOf": [
+            {"type": "string"},
+            {"type": "number"}
+          ]
+        },
+        "priceCurrency": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": ["@type", "priceCurrency", "highPrice", "lowPrice"]
+}

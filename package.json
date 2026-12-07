@@ -1,0 +1,36 @@
+{
+  "name": "product-parser",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/jscore/parser.bundle.js",
+  "scripts": {
+    "build:jscore": "rm -rf dist/jscore && webpack --config webpack.config.jscore.js",
+    "build:browser": "rm -rf dist/browser && webpack --config webpack.config.browser.js",
+    "build:browser:html": "rm -rf dist/browser-html && webpack --config webpack.config.browser-html.js",
+    "build": "npm run build:jscore && npm run build:browser && npm run build:browser:html",
+    "build:scripts": "tsc -p src/product-parser/scripts/tsconfig.json",
+    "generate-types": "tsx src/product-parser/scripts/generate-types.ts",
+    "compile-validators": "tsx src/product-parser/scripts/compile.ts",
+    "test": "vitest run",
+    "test:jsc": "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc dist/jscore/parser.bundle.js test/jscore-smoke.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "core-js-pure": "^3.51.0",
+    "linkedom": "^0.18.12"
+  },
+  "devDependencies": {
+    "html-inline-script-webpack-plugin": "^3.2.1",
+    "html-webpack-plugin": "^5.6.4",
+    "json-schema-to-typescript": "^15.0.4",
+    "ts-loader": "^9.5.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.5.4",
+    "vitest": "^1.5.3",
+    "webpack": "^5.93.0",
+    "webpack-bundle-analyzer": "^4.10.2",
+    "webpack-cli": "^5.1.4"
+  }
+}

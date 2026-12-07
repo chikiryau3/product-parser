@@ -1,0 +1,30 @@
+{
+    "$id": "product-graph.json",
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+        "@context": {
+            "type": "string",
+            "pattern": "^https?:\/\/(www.)?schema.org\/?$"
+        },
+        "@graph": {
+            "type": "array",
+            "items": {
+                "oneOf": [
+                    {
+                        "$ref": "product.json"
+                    },
+                    {
+                        "$ref": "product-group.json"
+                    },
+                    {
+                        "$ref": "breadcrumblist.json"
+                    }
+                ]
+            }
+        }
+    },
+    "required": [
+        "@context"
+    ]
+}

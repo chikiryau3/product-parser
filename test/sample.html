@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестовый продукт — Product Parser</title>
+    <meta property="og:title" content="iPhone из Open Graph">
+    <meta property="og:description" content="Смартфон Apple с титановым корпусом">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "iPhone 15 Pro Max 256GB Natural Titanium",
+            "brand": { "@type": "Brand", "name": "Apple" },
+            "image": [
+                "https://example.com/iphone15-front.jpg",
+                "https://example.com/iphone15-back.jpg"
+            ],
+            "offers": {
+                "@type": "Offer",
+                "price": "1199.00",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="product-page">
+        <h1 data-testid="product-title">iPhone 15 Pro Max 256GB Natural Titanium</h1>
+        
+        <div class="price-section">
+            <span data-testid="price">$1,199.00</span>
+            <span class="old-price">$1,299.00</span>
+        </div>
+        
+        <div class="product-info">
+            <div data-testid="product-description">
+                Новейший iPhone 15 Pro Max с титановым корпусом, 
+                камерой 48 МП и чипом A17 Pro. Включает USB-C порт 
+                и улучшенную систему камер.
+            </div>
+            
+            <div class="rating-section">
+                <div data-testid="rating">4.8</div>
+                <div data-testid="reviews-count">1,247 отзывов</div>
+            </div>
+            
+            <div class="product-details">
+                <div data-testid="category">Смартфоны > iPhone</div>
+                <div data-testid="brand">Apple</div>
+                <div data-testid="sku">IPH15PM-256-NT</div>
+            </div>
+            
+            <div class="availability">
+                <span class="in-stock">В наличии</span>
+            </div>
+        </div>
+        
+        <div class="product-images">
+            <img src="https://example.com/iphone15-front.jpg" alt="iPhone 15 Pro Max - вид спереди">
+            <img src="https://example.com/iphone15-back.jpg" alt="iPhone 15 Pro Max - вид сзади">
+            <img src="https://example.com/iphone15-side.jpg" alt="iPhone 15 Pro Max - вид сбоку">
+            <img src="https://example.com/placeholder.jpg" alt="Placeholder" class="placeholder">
+        </div>
+    </div>
+</body>
+</html>

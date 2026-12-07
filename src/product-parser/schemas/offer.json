@@ -1,0 +1,51 @@
+{
+  "$id": "offer.json",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "@type": {
+      "anyOf": [ 
+        {"enum": ["offer", "Offer"]},
+        {
+          "type": "array",
+          "items": {"enum": ["offer", "Offer"]}
+        }
+      ]
+    },
+    "PriceSpecification": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "price",
+        "priceCurrency"
+      ],
+      "properties": {
+        "price": {
+          "anyOf": [
+            {"type": "string"},
+            {"type": "number"}
+          ]
+        },
+        "priceCurrency": {
+          "type": "string"
+        }
+      }
+    },
+    "priceCurrency": {
+      "type": "string"
+    },
+    "price": {
+      "anyOf": [
+        {"type": "string"},
+        {"type": "number"}
+      ]
+    },
+    "availability": {
+      "type": "string",
+      "pattern": "^(https?:\/\/schema.org\/)?([Ii]nStock|[Oo]utOfStock|[Ss]oldOut|[Oo]nlineOnly|[Dd]iscontinued|[Bb]ackOrder)\/?$"
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}

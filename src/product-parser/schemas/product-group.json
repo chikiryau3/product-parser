@@ -1,0 +1,37 @@
+{
+    "$id": "product-group.json",
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+        "@context": {
+            "type": "string",
+            "pattern": "^https?:\/\/(www.)?schema.org\/?$"
+        },
+        "@type": {
+            "enum": ["ProductGroup"]
+        },
+        "name": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "brand": { "$ref": "brand.json" },
+        "hasvariant": {
+            "type": "array",
+            "items": {
+                "$ref": "product.json"
+            }
+        },
+        "hasVariant": {
+            "type": "array",
+            "items": {
+                "$ref": "product.json"
+            }
+        }
+    },
+    "required": [
+        "@context",
+        "@type"
+    ]
+}

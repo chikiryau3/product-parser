@@ -1,0 +1,15 @@
+{
+  "$id": "brand.json",
+  "anyOf": [
+    {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    {"type": "string"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "$id": "breadcrumblist.json",
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+        "@type": {
+            "enum": ["BreadcrumbList"]
+        }
+    },
+    "required": [
+        "@type"
+    ]
+}

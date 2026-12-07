@@ -1,0 +1,26 @@
+{
+  "$id": "image.json",
+  "anyOf": [
+    { 
+      "type": "string"
+    },
+    {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "contentURL": {
+          "anyOf": [
+            {"type": "string"},
+            {"type": "array", "items": { "type": "string" }}
+          ]
+        },
+        "contentUrl": {
+          "anyOf": [
+            {"type": "string"},
+            {"type": "array", "items": { "type": "string" }}
+          ]
+        }
+      }
+    }
+  ]
+}

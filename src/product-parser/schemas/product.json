@@ -1,0 +1,73 @@
+{
+  "$id": "product.json",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "@context": {
+      "type": "string",
+      "pattern": "^https?:\/\/(www.)?schema.org\/?$"
+    },
+    "@type": {
+      "enum": ["Product", "product"]
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "brand": { "$ref": "brand.json" },
+    "offers": {
+      "anyOf": [
+        { "$ref": "offer.json" },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              { "$ref": "offer.json" },
+              {
+                "type": "array",
+                "items": { "$ref": "offer.json" }
+              }
+            ]
+          }
+        },
+        { "$ref": "agregatedOffer.json" }
+      ]
+    },
+    "image": {
+      "anyOf": [
+        { "$ref": "image.json" },
+        {
+          "type": "array",
+          "items": { "$ref": "image.json" }
+        },
+        {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      ]
+    },
+    "logo": {
+      "type": "string"
+    },
+    "size":{
+      "anyOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "@type"
+  ]
+}
